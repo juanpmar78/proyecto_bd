@@ -4,13 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Tienda — Gestión de Productos</title>
+  <title>Mi Tienda — Inicio</title>
 
-  <!-- Fuente moderna -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"; />
-  <link rel="preconnect" href="https://fonts.gstatic.com"; crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap";
-    rel="stylesheet" />
+  <!-- Fuente: Inter (la misma que usa styles.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -19,10 +18,11 @@
   <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
   <header class="navbar">
     <div class="contenedor nav-contenido">
-      <a href="inicio.html" class="logo"> Mi<strong>Tienda</strong></a>
+      <a href="index.html" class="logo">Mi<strong>Tienda</strong></a>
       <nav class="nav-links">
-        <a href="inicio.html">Inicio</a>
-        <a href="index.html#productos">Productos</a>
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="resenas.html">Reseñas</a>
         <a href="contacto.html">Contacto</a>
       </nav>
     </div>
@@ -30,50 +30,36 @@
 
   <!-- ===== CONTENIDO PRINCIPAL ===== -->
   <main class="contenedor" id="inicio">
-    <div class="encabezado-principal">
-      <h1>Sistema de Gestión de Productos</h1>
-      <p>Panel de control conectado a MySQL y Express</p>
-    </div>
 
-    <div class="panel-tienda">
-      <!-- SECCIÓN 1: Formulario de Registro -->
-      <section class="tarjeta" id="registro">
-        <h2 id="tituloFormulario">Registrar Producto</h2>
+    <!-- INICIO: presentación de la tienda -->
+    <section class="hero">
+      <h1>Tu inventario, siempre al día</h1>
+      <p class="hero-texto">
+        Registra productos, ajusta precios y controla el stock desde un solo lugar.
+        Los cambios se guardan al instante en la base de datos.
+      </p>
 
-        <form id="formularioProducto">
-          <!-- Campo oculto para almacenar el ID en caso de edición -->
-          <input type="hidden" id="productoId" value="" />
+      <div class="hero-acciones">
+        <a href="productos.html" class="btn btn-guardar">Administrar productos</a>
+        <a href="contacto.html" class="btn">Contáctanos</a>
+      </div>
 
-          <div class="campo">
-            <label for="nombre">Nombre del producto:</label>
-            <input type="text" id="nombre" placeholder="Ej: Camiseta básica" required />
-          </div>
-
-          <div class="campo">
-            <label for="precio">Precio ($):</label>
-            <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required />
-          </div>
-
-          <div class="campo">
-            <label for="stock">Stock (cantidad):</label>
-            <input type="number" id="stock" placeholder="Ej: 10" required />
-          </div>
-
-          <div class="acciones-form">
-            <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
-            <button type="button" id="btnCancelar" class="btn btn-cancelar" style="display: none;">Cancelar</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- SECCIÓN 2: Lista de Productos -->
-      <section class="tarjeta" id="productos">
-        <h2>Lista de Productos</h2>
-        <div id="listaProductos" class="lista-productos">
-          <!-- Los productos se cargan desde app.js -->
+      <!-- Resumen en vivo: lo llena app.js con los datos de la API -->
+      <dl class="hero-datos">
+        <div>
+          <dt>Productos</dt>
+          <dd id="heroProductos">–</dd>
         </div>
-      </section>
-    </div>
+        <div>
+          <dt>Unidades en stock</dt>
+          <dd id="heroUnidades">–</dd>
+        </div>
+        <div>
+          <dt>Valor del inventario</dt>
+          <dd id="heroValor">–</dd>
+        </div>
+      </dl>
+    </section>
   </main>
 
   <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
