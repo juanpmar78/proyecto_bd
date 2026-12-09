@@ -221,7 +221,8 @@ app.post("/resenas",async (req,res)=> {
       cliente,
       calificacion: Number(calificacion),
       comentario,
-      etiquetas:{
+      etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
+      detalles: {
         pros: detalles?.pros || "",
         contras: detalles?.contras || "",
       },
@@ -282,7 +283,7 @@ app.delete("/resenas/:id", async(req,res) => {
     if (!resenaEliminada){
       return res.status(404).json({mensaje:"reseña no encontrada"});
     }
-    res.jason({mensaje:"reseña eliminada correctamente"});
+    res.json({mensaje:"reseña eliminada correctamente"});
   }catch(error){
     console.error("Error al eliminar reseña",error);
     res.status(500).json({mensaje:"error al eliminar reseña"});

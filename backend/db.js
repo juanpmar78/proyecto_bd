@@ -2,42 +2,56 @@ require("dotenv").config();
 const mysql = require("mysql2");
 
 // Configuración de la conexión de la BD
-
 const host = process.env.DB_HOST || "localhost";
 const port = Number(process.env.DB_PORT) || 3306;
 const user = process.env.DB_USER || "root";
 const password = process.env.DB_PASSWORD || "";
 const database = process.env.DB_NAME || "tienda";
 
-// Opciones de configuración
 const configuracion = {
   host,
   port,
   user,
   password,
   database,
+  waitForConnections: true,
+  connectionLimit: 5,
+  connectTimeout: 15000,
 };
 
-// Si el host es remoto (TiDB Cloud), habilitar el SSL automaticamente
-// CAMBIO: "localhostt" -> "localhost" (con la s doble, en local intentaba usar SSL)
+// Si el host es remoto (TiDB Cloud), habilitar SSL automáticamente
 if (host !== "localhost" && host !== "127.0.0.1") {
   configuracion.ssl = {
     minVersion: "TLSv1.2",
-    rejectUnauthorized: true, // CAMBIO: estaba escrito "rejectUnauhorized"
+    rejectUnauthorized: true,
   };
 }
 
-// Crear la conexión con MySQL o TiDB Cloud
-const conexion = mysql.createConnection(configuracion);
+console.log("Intentando conectar con:", {
+  host,
+  port,
+  user,
+  database,
+  passwordLength: password.length,
+  ssl: !!configuracion.ssl,
+});
 
-// Comprobamos si la conexión fue exitosa
-conexion.connect((error) => {
+// Pool de conexiones: se reconecta solo si TiDB/MySQL cierra la conexión
+const conexion = mysql.createPool(configuracion);
+
+// Prueba al arrancar: siempre imprime un mensaje
+conexion.getConnection((error, con) => {
   if (error) {
-    console.error("Error al conectar con la Base de datos", error.message);
+    console.error(
+      "Error al conectar con la Base de datos:",
+      error.code,
+      "-",
+      error.message
+    );
     return;
   }
   console.log(`Conexión exitosa con la base de datos (${host}:${port})`);
+  con.release();
 });
 
-// Exportar la conexión para reutilizarla en las rutas del servidor
 module.exports = conexion;
