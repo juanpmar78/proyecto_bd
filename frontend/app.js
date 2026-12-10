@@ -1,3 +1,4 @@
+// En local usa tu servidor (puerto 3000); publicado usa Render
 const API_URL =
   location.hostname === "127.0.0.1" || location.hostname === "localhost"
     ? "http://localhost:3000"
@@ -606,5 +607,6 @@ async function eliminarResena(id) {
 }
 
 
+// Llamado inicial
 cargarProductos();
 cargarResenas();
